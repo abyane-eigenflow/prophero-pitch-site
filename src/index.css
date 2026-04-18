@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --color-ink-50: #f5f5f7;
+  --color-ink-100: #e8e8eb;
+  --color-ink-200: #c8c8cf;
+  --color-ink-300: #9b9ba3;
+  --color-ink-400: #6b6b75;
+  --color-ink-500: #4a4a54;
+  --color-ink-600: #2e2e36;
+  --color-ink-700: #1a1a22;
+  --color-ink-800: #0f0f16;
+  --color-ink-900: #08080d;
+  --color-ink-950: #050509;
+
+  --color-azzurro-50: #e6edfa;
+  --color-azzurro-100: #c4d3f2;
+  --color-azzurro-200: #8fa9e5;
+  --color-azzurro-300: #5a80d9;
+  --color-azzurro-400: #2a5dce;
+  --color-azzurro-500: #0050c8;
+  --color-azzurro-600: #003ea0;
+  --color-azzurro-700: #002d78;
+  --color-azzurro-800: #001d50;
+  --color-azzurro-900: #00122e;
+
+  --color-accent-italy: #009246;
+  --color-accent-red: #ef4444;
+  --color-accent-amber: #f59e0b;
+  --color-accent-green: #10b981;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+  background: var(--color-ink-950);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--color-ink-50);
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 400;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+}
+
+.numeral {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar dark */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-500);
+}
+
+/* Utility: subtle glow on primary accents */
+.glow-azzurro {
+  box-shadow: 0 0 40px -8px var(--color-azzurro-500);
+}
+
+/* Utility: divider gradient */
+.divider-fade {
+  background: linear-gradient(90deg, transparent, var(--color-ink-600), transparent);
+  height: 1px;
+}
+
+/* Slider styles */
+[data-slot="slider"] [data-slot="slider-track"] {
+  background-color: var(--color-ink-700);
+}
+[data-slot="slider"] [data-slot="slider-range"] {
+  background-color: var(--color-azzurro-500);
+}
+[data-slot="slider"] [data-slot="slider-thumb"] {
+  background-color: var(--color-azzurro-400);
+  border: 2px solid var(--color-ink-50);
+  box-shadow: 0 0 8px rgba(0, 80, 200, 0.4);
+}
